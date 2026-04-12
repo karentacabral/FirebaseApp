@@ -16,11 +16,13 @@ class Notifications {
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
       iOS: DarwinInitializationSettings(),
     );
-    await _notifications.initialize(init);
+    
+    
+    await _notifications.initialize(settings: init);
+    
     await _notifications
         .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >()
+            AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(_channel);
   }
 
@@ -30,14 +32,15 @@ class Notifications {
     required String body,
     String? payload,
   }) {
+    // CORREÇÃO: Todos os parâmetros do .show agora devem ser nomeados
     return _notifications.show(
-      id,
-      title,
-      body,
-      const NotificationDetails(
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
-          'high_importance_channel',
-          'Notificações Importantes',
+          'high_importance_channel', // ID do canal
+          'Notificações Importantes', // Nome do canal
           channelDescription: 'Canal para notas criadas',
           importance: Importance.max,
           priority: Priority.high,
